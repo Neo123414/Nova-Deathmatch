@@ -5,8 +5,8 @@
    ========================================================== */
 window.NOVA = {
   // The nova-api resource on your game server.
-  // With your domain and a tunnel: 'https://api.gta5nova.online/nova-api'
-  api: 'https://willow-temporal-enters-markers.trycloudflare.com/nova-api',
+  // It is reached through the Cloudflare tunnel in D:/Nova/Tunnel.
+  api: 'https://api.gta5nova.online/nova-api',
 
   // What players type into FiveM, and what the Play buttons open.
   connect: 'gta5nova.online',
