@@ -8,7 +8,7 @@
   const fail = r => { if (r.gone) { N.toast(r.error); return true; } N.toast(r.error); return false; };
 
   /* ---------- the door ---------- */
-  const SHOW = [['appeals', 'Appeals', 'Banned, kicked or muted? Only you and staff can read it.', '#e74c3c'], ['applications', 'Join the staff', 'Your stats and play time come along with the application.', '#e8a33d'], ['bugs', 'Bug reports', 'Something broken? Tell us here and see when it is fixed.', '#3498db'], ['general', 'Everything else', 'Find people to ride with, or tell us what to build next.', '#2ecc71']];
+  const SHOW = [['appeals', 'Appeals', 'Banned, kicked or muted? Only you and staff can read it.', '#e74c3c'], ['applications', 'Join the staff', 'Only you and staff can read it. Your stats and play time come along.', '#e8a33d'], ['bugs', 'Bug reports', 'Something broken? Tell us here and see when it is fixed.', '#3498db'], ['general', 'Everything else', 'Find people to ride with, or tell us what to build next.', '#2ecc71']];
   const gate = down => { root.innerHTML = down ? `<div class="empty"><h3>The forum is offline</h3><p>${esc(down)}</p><button class="btn dark" style="margin-top:22px" data-retry>Try again</button></div>` : `<div class="gate">${SHOW.map((s, i) => `<button class="up" data-in="${s[0]}" style="--k:${s[3]};--i:${i}"><strong>${s[1]}</strong><span>${s[2]}</span><i class="star"></i></button>`).join('')}</div><div class="gate-in"><button class="btn" data-in>Sign in</button><p>The forum is open to everybody with a game account.</p></div>`; $$('.up', root).forEach(N.watch); };
 
   /* ---------- the board ---------- */
