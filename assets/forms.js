@@ -1,0 +1,21 @@
+/* The staff application and the ban appeal. The star fills as you go, and a draft stays on this device. */
+(() => {
+  const N = Nova, { $, $$ } = N, form = $('.sheet'), kind = form.dataset.form, KEY = 'draft.' + kind, star = $('.done-star'), oops = $('.oops', form), btn = $('.btn', form), fields = $$('.ctl', form);
+  const R = 58, pt = (a, r) => `${(Math.sin(a) * r).toFixed(1)} ${(-Math.cos(a) * r).toFixed(1)}`, q = Math.PI / 5, POINTS = [0, 1, 2, 3, 4].map(i => { const a = i * 2 * q; return `<path d="M${pt(a, 3)}L${pt(a - q, R * .40)}L${pt(a, R)}L${pt(a + q, R * .40)}Z"/>`; }).join(''), svg = `<svg viewBox="-60 -60 120 112" aria-hidden="true">${POINTS}</svg>`;
+  star.insertAdjacentHTML('afterbegin', svg); const pts = $$('path', star), parts = JSON.parse(form.dataset.parts), words = JSON.parse(form.dataset.words);
+  const has = n => { const f = form.elements[n], v = f.value.trim(); return f.minLength > 0 ? v.length >= f.minLength : !!v; };
+  const look = () => { let n = 0; parts.forEach((p, i) => { const on = p.some(has); pts[i].classList.toggle('on', on); n += on; }); star.classList.toggle('full', n === 5); $('p', star).textContent = words[n === 5 ? 1 : 0]; $$('[data-left]', form).forEach(e => { const f = form.elements[e.dataset.left], l = f.value.trim().length; e.textContent = l < f.minLength ? `${f.minLength - l} more to go` : `${N.num(l)} of ${N.num(f.maxLength)}`; }); };
+  try { const d = JSON.parse(N.store.get(KEY) || '{}'); fields.forEach(f => { if (d[f.name]) f.value = d[f.name]; }); if (Object.values(d).some(Boolean)) N.toast('We kept what you wrote last time.'); } catch { }
+  let t; form.addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); look(); clearTimeout(t); t = setTimeout(() => N.store.set(KEY, JSON.stringify(Object.fromEntries(new FormData(form)))), 400); });
+  const stop = (text, f) => { oops.textContent = text; form.classList.remove('shake'); form.offsetWidth; form.classList.add('shake'); if (f) { f.setAttribute('aria-invalid', true); f.focus(); } };
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); if (btn.classList.contains('busy')) return; oops.textContent = ''; const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, x.trim()]));
+    const name = form.elements.name, long = $('[minlength]', form); if (v.name.length < 2) return stop('We need your name in game.', name); if (v[long.name].length < long.minLength) return stop(`Write a little more here: ${long.minLength - v[long.name].length} more characters.`, long); if (v.novaId && !/^\d+$/.test(v.novaId)) return stop('A Nova ID is only digits.', form.elements.novaId);
+    btn.classList.add('busy'); let r; const c = new AbortController(), wait = setTimeout(() => c.abort(), 15000);
+    try { const a = await fetch(`${N.CFG.api}/api/public/${kind}`, { method: 'POST', signal: c.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) }); r = await a.json().catch(() => null); } catch { } clearTimeout(wait); btn.classList.remove('busy');
+    if (!r) return stop('The game server cannot be reached right now. Your text is saved on this device, so come back and press send again.'); if (!r.ok) return stop(String(r.error || 'That did not go through. Try again in a minute.').replace(' — ', ': '));
+    clearTimeout(t); N.store.set(KEY, null); N.sign?.flare(); const d = document.createElement('div'); d.className = 'sent swap'; d.tabIndex = -1; d.innerHTML = `${svg}<h2>${form.dataset.sent}</h2><p></p>${kind === 'apply' ? '<a class="btn ink" href="leaderboard.html">Back to the leaderboard</a>' : '<a class="btn ink" href="rules.html">Read the rules meanwhile</a>'}`; $('p', d).textContent = kind === 'apply' ? 'Staff will read it. Thank you for wanting to look after the place.' : v.discord ? `Staff read it next to the logs and answer you on Discord, ${v.discord}.` : 'Staff read it next to the logs. You left no Discord name, so check by trying to join.';
+    form.replaceWith(d); d.focus({ preventScroll: true }); d.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  });
+  look(); [star, ...$$('.sheet>.field,.sheet>.wide')].forEach((e, i) => { if (e.classList.contains('up')) return; e.classList.add('up'); e.style.setProperty('--i', i % 3); N.watch(e); });
+})();

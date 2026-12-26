@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Store | Nova</title>
+<meta name="description" content="Buy credits for Nova, the gang war server for GTA V. 100 credits cost $1 and bigger amounts come with free ones.">
+<meta name="theme-color" content="#e8a33d">
+<meta property="og:title" content="Store | Nova"><meta property="og:description" content="Buy credits for Nova, the gang war server for GTA V. 100 credits cost $1 and bigger amounts come with free ones."><meta property="og:type" content="website"><meta property="og:image" content="https://gta5nova.online/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/star.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quantico:wght@400;700&amp;family=Sofia+Sans+Semi+Condensed:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/pages.css">
+<script>(d=>{d.classList.add('js');try{const g=localStorage.getItem('nova.side')||localStorage.getItem('nova.lead');if(/^(ballas|families|bloods|vagos|marabunta)$/.test(g))d.dataset.gang=g}catch{}})(document.documentElement)</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="logo" href="index.html" aria-label="Nova, home"><i class="star"></i>NOVA</a>
+<nav aria-label="Main"><a href="index.html#city">Live war</a><a href="index.html#gangs">Gangs</a><a href="leaderboard.html">Leaderboard</a><a href="forum.html">Forum</a><a href="rules.html">Rules</a><a href="store.html" aria-current=page>Store</a></nav>
+<span class="live" aria-live="off"><i class="star"></i><span data-players></span></span>
+<a class="btn" href="fivem://connect/gta5nova.online" data-play>Play</a>
+<button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<main id="main">
+<section class="phero">
+<canvas data-sign="store" role="img" aria-label="A neon sign on a wet brick wall at night: a coin with a star over the word store."></canvas><img class="still" src="assets/signs/store-still.webp" alt="" loading="lazy">
+<div class="phero-copy"><h1 class="rise">Credits for the&nbsp;street</h1><p class="up" style="--i:5">100 credits cost $1. Spend them in the in-game store on ranks, looks, guns and cars.</p><a class="btn up" style="--i:7" href="#shop">Pick an amount</a></div>
+</section>
+
+<section class="sec wrap pbody" id="shop">
+<div class="shop up">
+<div class="pile"><canvas role="img" aria-label="A pile of coins that grows with the amount. Drag to turn it."></canvas><p class="sum" aria-live="polite"><b class="num"></b><span></span></p></div>
+<div class="till">
+<h2 class="sr">Pick an amount</h2>
+<label class="field"><span>How many credits?</span><input class="ctl num" id="amount" inputmode="numeric" autocomplete="off" maxlength="6" aria-describedby="range"></label>
+<div><label class="sr" for="slide">Amount</label><input class="slide" id="slide" type="range" min="0" max="1000" step="1"><p class="hint" id="range" data-range></p></div>
+<div class="tabs" id="presets" role="group" aria-label="Common amounts"></div>
+<p data-next></p>
+<dl><dt>Credits</dt><dd class="num" data-q="amount"></dd><dt>Free on top</dt><dd class="num" data-q="bonus"></dd><dt class="big">Total</dt><dd class="big num" data-q="price"></dd></dl>
+<div><button class="btn" id="buy"></button><p class="oops" role="alert"></p><p class="hint" data-test></p></div>
+</div>
+</div>
+<div class="who-in"></div>
+</section>
+
+<section class="sec wrap" id="goods">
+<div class="head"><h2 class="rise">What credits buy</h2><p class="up">Move the slider and see what lights up. You spend them in game: open the menu and go to Store.</p></div>
+<ul class="goods">
+<li data-p="210"><b>A VIP car</b><b>from 210</b><span>Eleven to choose from. Buy it outright or rent it by the day.</span></li>
+<li data-p="200"><b>Cash</b><b>from 200</b><span>$20,000 for 200, up to $3,000,000 for 300.</span></li>
+<li data-p="300"><b>Light armour</b><b>300</b><span>25 armour when you spawn.</span></li>
+<li data-p="500"><b>Diamond hitmarker</b><b>500</b><span>A new mark when you land a shot.</span></li>
+<li data-p="500"><b>Combat pistol</b><b>500</b><span>A sidearm that is always worth carrying.</span></li>
+<li data-p="600"><b>Chevron reticle</b><b>600</b><span>A crosshair nobody gets for free.</span></li>
+<li data-p="600"><b>Heavy armour</b><b>600</b><span>A full plate carrier. 50 armour when you spawn.</span></li>
+<li data-p="750"><b>Gang change token</b><b>750</b><span>One extra switch to another gang.</span></li>
+<li data-p="1000"><b>Fire kill effect</b><b>1,000</b><span>Whoever you drop goes up in flames.</span></li>
+<li data-p="1200"><b>Electric kill effect</b><b>1,200</b><span>Lightning jumps off every kill.</span></li>
+<li data-p="1500"><b>Your own chat tag</b><b>1,500</b><span>You design it. Staff look at it before it goes live.</span></li>
+<li data-p="1500"><b>SMG</b><b>1,500</b><span>Fast, and made for close range.</span></li>
+<li data-p="2000"><b>Assault rifle</b><b>2,000</b><span>Heavy damage at range.</span></li>
+<li data-p="3000"><b>Heavy sniper</b><b>3,000</b><span>One shot, one problem solved.</span></li>
+</ul>
+<p class="goods-say" role="status"></p>
+</section>
+
+<figure class="band"><img src="assets/places/chiron.webp" alt="A yellow Chiron leading a police chase over a wet bridge at night" width="1600" height="900" loading="lazy"><figcaption class="up">The Chiron is one of the eleven VIP&nbsp;cars.</figcaption></figure>
+
+<section class="sec wrap" id="ranks">
+<div class="head"><h2 class="rise">Two ranks, 30 days</h2><p class="up">A rank makes everything else in the store cheaper and gets you back on the street sooner.</p></div>
+<div class="ranks">
+<div class="up"><h3>Gold</h3><ul><li><i class="star"></i>10% off the in-game store</li><li><i class="star"></i>Two gang changes every 14 days</li><li><i class="star"></i>Faster respawns</li><li><i class="star"></i>A gold name tag</li></ul><p>500 credits</p></div>
+<div class="up" style="--i:1"><h3>Platinum</h3><ul><li><i class="star"></i>20% off the in-game store</li><li><i class="star"></i>Three gang changes every 14 days</li><li><i class="star"></i>The fastest respawns</li><li><i class="star"></i>A platinum name tag</li><li><i class="star"></i>First in line when the server is full</li></ul><p>600 credits</p></div>
+</div>
+</section>
+
+<section class="sec wrap faq">
+<h2 class="rise">Before you buy</h2>
+<div>
+<details class="up"><summary>Do I need credits to play?<i class="star"></i></summary><p>No. Nova is free, and guns, cars and houses can all be paid for with the cash you make in game.</p></details>
+<details class="up"><summary>Can I earn credits instead?<i class="star"></i></summary><p>Yes. Levels 2 to 10 pay out credits as you reach them, the gang that wins the week splits 24,000, and bringing friends pays too.</p></details>
+<details class="up"><summary>I have a gift code. Where does it go?<i class="star"></i></summary><p>In game. Open the menu, go to Store and choose Redeem.</p></details>
+<details class="up"><summary>Something went wrong with my purchase<i class="star"></i></summary><p>Write a post under Bug Reports on the <a href="forum.html">forum</a>. Your Nova ID is on it already, so staff can find the order.</p></details>
+</div>
+</section>
+</main>
+<footer class="foot">
+<div class="foot-mark" aria-hidden="true"><span>NO</span><svg viewBox="0 0 120 120"><path d="M60 6L73 45L114 45L81 68L93 108L60 84L27 108L39 68L6 45L47 45Z" fill="currentColor"/><path d="M60 6L52 40L67 46L44 78L58 80L38 114" fill="none" stroke="#08090b" stroke-width="3.4"/></svg><span>VA</span></div>
+<div class="foot-cols">
+<div><h3>Play</h3><ul><li><a class="link" href="fivem://connect/gta5nova.online" data-play>Open in FiveM</a></li><li><button class="link" data-copy>Copy the address</button></li><li><a class="link" href="index.html#join">How to join</a></li></ul></div>
+<div><h3>The city</h3><ul><li><a class="link" href="index.html#city">Live war</a></li><li><a class="link" href="leaderboard.html">Leaderboard</a></li><li><a class="link" href="store.html">Store</a></li></ul></div>
+<div><h3>Community</h3><ul><li><a class="link" href="forum.html">Forum</a></li><li><a class="link" href="rules.html">Rules</a></li><li><a class="link" href="apply.html">Join the staff</a></li><li><a class="link" href="appeal.html">Appeal a ban</a></li></ul></div>
+<div><h3>Follow</h3><ul data-socials><li><a class="link" href="#" data-discord>Discord</a></li></ul></div>
+</div>
+<div class="foot-end"><p>Nova, gang wars on FiveM</p><p>Nova is a fan server. It is not affiliated with or endorsed by Rockstar Games, Take-Two Interactive or FiveM. Grand Theft Auto is their trademark.</p></div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/gl.js"></script>
+<script src="assets/sign.js"></script>
+<script src="assets/account.js"></script>
+<script src="assets/coins.js"></script>
+<script src="assets/store.js"></script>
+</body>
+</html>

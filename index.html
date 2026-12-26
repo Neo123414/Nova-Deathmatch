@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nova, a gang war server for GTA V</title>
+<meta name="description" content="Five gangs fight over the real streets of Los Santos on FiveM. Watch the war live in 3D, pick a side and join free.">
+<meta name="theme-color" content="#e8a33d">
+<meta property="og:title" content="Nova, a gang war server for GTA V"><meta property="og:description" content="Five gangs fight over the real streets of Los Santos on FiveM. Watch the war live in 3D, pick a side and join free."><meta property="og:type" content="website"><meta property="og:image" content="https://gta5nova.online/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/star.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quantico:wght@400;700&amp;family=Sofia+Sans+Semi+Condensed:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+<script>(d=>{d.classList.add('js');try{const g=localStorage.getItem('nova.side')||localStorage.getItem('nova.lead');if(/^(ballas|families|bloods|vagos|marabunta)$/.test(g))d.dataset.gang=g}catch{}})(document.documentElement)</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<a class="logo" href="index.html" aria-label="Nova, home"><i class="star"></i>NOVA</a>
+<nav aria-label="Main"><a href="#city">Live war</a><a href="#gangs">Gangs</a><a href="leaderboard.html">Leaderboard</a><a href="forum.html">Forum</a><a href="rules.html">Rules</a><a href="store.html">Store</a></nav>
+<span class="live" aria-live="off"><i class="star"></i><span data-players></span></span>
+<a class="btn" href="fivem://connect/gta5nova.online" data-play>Play</a>
+<button class="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+<main id="main">
+<section class="hero" aria-label="Nova">
+<div class="stage">
+<canvas class="scene" role="img" aria-label="A wet street at night. A neon star on the wall has one point for each gang, a lowrider is parked under it, and NOVA glows over a garage door."></canvas>
+<div class="hero-shade"></div>
+<div class="hero-copy">
+<div>
+<h1>Five gangs want this&nbsp;street</h1>
+<p>Nova is a gang war server for GTA V. Each point of the star burns as bright as its gang&rsquo;s week.</p>
+<div class="acts"><a class="btn" href="fivem://connect/gta5nova.online" data-play>Play now</a><a class="link" href="#join">How to join</a></div>
+</div>
+<p class="who" data-who></p>
+</div>
+<div class="film-shade"></div>
+<div class="film-copy"><h2>Shoot first. Drive&nbsp;faster.</h2><p>Every second of this was filmed in game on Nova: the police garage, the chase and the crash.</p></div>
+</div>
+</section>
+
+<section class="sec city wrap" id="city">
+<div class="head"><h2 class="rise">The war, live</h2><div class="up"><b class="clock" data-clock>Sunday, midnight</b><p>until the week ends. The winning gang then splits <span data-pot>24,000</span> credits and $<span data-cash>900,000</span> between everyone who fought for it.</p></div></div>
+<div class="board">
+<div class="map up">
+<canvas class="town" role="img" aria-label="A 3D map of Los Santos with every turf in the colour of the gang that holds it. The list beside it has the same information."></canvas>
+<div class="pins"></div>
+<div class="warcard" aria-live="polite"><h3></h3><p></p></div>
+<ol class="feed" aria-label="Latest kills"></ol>
+<div class="mapkeys"><button data-zoom=".72" aria-label="Zoom in"><i></i><i></i></button><button data-zoom="1.39" aria-label="Zoom out"><i></i></button><button data-home>Whole city</button></div>
+</div>
+<div class="side up">
+<h3>This week&rsquo;s standings</h3>
+<svg viewBox="-104 -98 208 196" aria-hidden="true" class="tally"></svg>
+<ol class="rank"></ol>
+</div>
+</div>
+</section>
+
+<section class="sec" id="gangs">
+<div class="wrap"><div class="head"><h2 class="rise">Pick your side</h2><p class="up">Your gang decides your colour, where you spawn and who shoots at you on sight. Choose here and this whole site changes with you.</p></div></div>
+<div class="gangs"></div>
+</section>
+
+<section class="sec wrap more" id="more">
+<div class="more-list">
+<h2 class="rise">Between the wars</h2>
+<ul>
+<li class="on"><button aria-expanded="true" data-view="cars">Buy the car</button><div class="more-txt"><div><p>Test drive it alone for sixty seconds, park it in your garage, then rebuild it in the mod shop part by part.</p></div></div></li>
+<li><button aria-expanded="false" data-view="family">Start a family</button><div class="more-txt"><div><p>From level 7 you can found your own, with up to 50 members, ranks, a stash, a garage and a gun warehouse. Then raid someone else&rsquo;s.</p></div></div></li>
+<li><button aria-expanded="false" data-view="club">Dance at Bahama Mamas</button><div class="more-txt"><div><p>The club is rebuilt from the floor up, with a lit dance floor, a bar and a lounge. It is a safe zone, so guns stay down.</p></div></div></li>
+<li><button aria-expanded="false" data-view="tables">Play the tables</button><div class="more-txt"><div><p>Blackjack, roulette, slots, mines and the wheel, played with the cash you made on the street.</p></div></div></li>
+<li><button aria-expanded="false" data-view="station">Visit the police</button><div class="more-txt"><div><p>Mission Row has four new floors round a red tree, an aquarium in the garage and a helipad on the roof.</p></div></div></li>
+</ul>
+</div>
+<div class="more-view up">
+<img class="on" data-v="cars" src="assets/places/chiron.webp" alt="A yellow Chiron leading a police chase over a wet bridge at night" width="1600" height="900" loading="lazy">
+<img data-v="family" src="assets/places/blast.webp" alt="A car thrown into the air by an explosion downtown" width="1600" height="900" loading="lazy">
+<video data-v="club" src="assets/film/club.mp4" poster="assets/places/club.webp" muted loop playsinline preload="none" aria-label="The dance floor at Bahama Mamas"></video>
+<img data-v="tables" src="assets/places/tables.webp" alt="Players round a green table with slot machines behind them" width="1600" height="900" loading="lazy">
+<video data-v="station" src="assets/film/station.mp4" poster="assets/places/tree.webp" muted loop playsinline preload="none" aria-label="Inside the Mission Row police station"></video>
+</div>
+</section>
+
+<section class="sec wrap" id="best">
+<div class="head"><h2 class="rise">The five to beat</h2><p class="up">Most kills since the server opened. The numbers come straight from the game, so knock one of them off and you will see it here.</p></div>
+<ol class="five"></ol>
+<div class="five-end"><a class="btn dark" href="leaderboard.html">See the full leaderboard</a><p data-fiveinfo></p></div>
+</section>
+
+<section class="ref" id="invite">
+<div class="wrap head"><h2 class="rise">Bring 50 friends, drive a Chiron</h2>
+<div class="up"><p>A friend counts once they have played two hours and reached level 3. They start with $15,000 and heavy armour, and you get $20,000 or more for each one.</p>
+<form class="ref-form" novalidate><label class="sr" for="nid">Your Nova ID</label><input id="nid" name="nid" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Your Nova ID"><button class="btn ink">Copy my invite link</button></form>
+<p class="ref-out" role="status">Your Nova ID is on the main menu in game.</p></div></div>
+<div class="road">
+<ol class="steps">
+<li><b>1</b>Starter crate</li><li><b>10</b>Assault rifle and ammo</li><li><b>20</b>Gold VIP for a week</li><li><b>35</b>Sultan RS, yours to keep</li><li><b>50</b>The Chiron, yours to keep</li>
+</ol>
+<canvas class="road-car" width="1500" height="690" role="img" aria-label="A white Chiron. Drag to turn it."></canvas>
+</div>
+</section>
+
+<section class="sec wrap" id="join">
+<div class="head"><h2 class="rise">Three steps to the street</h2><p class="up">Nova is free. All you need is GTA V on a PC.</p></div>
+<ol class="join">
+<li class="up"><h3>Have GTA V</h3><p>Any copy from Steam, Epic or Rockstar works.</p></li>
+<li class="up"><h3>Install FiveM</h3><p>It is the free client that runs GTA V servers. Sign in once and leave it.</p><div class="act"><a class="btn dark" href="https://fivem.net/" target="_blank" rel="noopener">Get FiveM</a></div></li>
+<li class="up"><h3>Come in</h3><p>Press Play, or paste <b data-address>gta5nova.online</b> into FiveM&rsquo;s F8 console after the word connect.</p><div class="act"><button class="btn ink" data-copy>Copy the address</button></div></li>
+</ol>
+</section>
+
+<section class="sec wrap faq" id="questions">
+<h2 class="rise">Good questions</h2>
+<div>
+<details class="up"><summary>Does it cost anything?<i class="star"></i></summary><p>No. Playing is free. The <a href="store.html">store</a> sells credits for extras such as chat tags, cosmetics and a gang change, and nobody needs them to play.</p></details>
+<details class="up"><summary>Can I change gangs later?<i class="star"></i></summary><p>Yes, once every 14 days. If you need another one sooner, a gang change token from the in-game store costs 750 credits.</p></details>
+<details class="up"><summary>How does a gang win the week?<i class="star"></i></summary><p>By points. Taking a turf is worth 20 and every rival you drop during a turf war is worth 5, but losing one of your own costs 5. The board and all turfs reset on Sunday at midnight, server time.</p></details>
+<details class="up"><summary>Is it roleplay?<i class="star"></i></summary><p>No. It is a war between gangs, with houses, cars and families round it. You do not need a character story. You do need to read the <a href="rules.html">rules</a>.</p></details>
+<details class="up"><summary>I was banned. What now?<i class="star"></i></summary><p>Send an <a href="appeal.html">appeal</a> with your Nova ID and your side of it.</p></details>
+</div>
+</section>
+
+<section class="talk wrap" id="discord">
+<div><h2 class="rise">The crew talks on Discord</h2><p class="up">Find people to ride with, hear about wars before they start and tell us what to build next.</p><a class="btn up" href="#" data-discord>Join the Discord</a></div>
+<img class="up" src="assets/places/bar.webp" alt="The bar at Bahama Mamas" width="1600" height="900" loading="lazy">
+</section>
+
+<a class="play" href="fivem://connect/gta5nova.online" data-play aria-label="Play Nova on FiveM"><p data-playline>The city is open. Your gang is one short.</p><i class="star"></i><span class="big" aria-hidden="true"><i style="--i:0">P</i><i style="--i:1">L</i><i style="--i:2">A</i><i style="--i:3">Y</i></span></a>
+</main>
+<footer class="foot">
+<div class="foot-mark" aria-hidden="true"><span>NO</span><svg viewBox="0 0 120 120"><path d="M60 6L73 45L114 45L81 68L93 108L60 84L27 108L39 68L6 45L47 45Z" fill="currentColor"/><path d="M60 6L52 40L67 46L44 78L58 80L38 114" fill="none" stroke="#08090b" stroke-width="3.4"/></svg><span>VA</span></div>
+<div class="foot-cols">
+<div><h3>Play</h3><ul><li><a class="link" href="fivem://connect/gta5nova.online" data-play>Open in FiveM</a></li><li><button class="link" data-copy>Copy the address</button></li><li><a class="link" href="index.html#join">How to join</a></li></ul></div>
+<div><h3>The city</h3><ul><li><a class="link" href="index.html#city">Live war</a></li><li><a class="link" href="leaderboard.html">Leaderboard</a></li><li><a class="link" href="store.html">Store</a></li></ul></div>
+<div><h3>Community</h3><ul><li><a class="link" href="forum.html">Forum</a></li><li><a class="link" href="rules.html">Rules</a></li><li><a class="link" href="apply.html">Join the staff</a></li><li><a class="link" href="appeal.html">Appeal a ban</a></li></ul></div>
+<div><h3>Follow</h3><ul data-socials><li><a class="link" href="#" data-discord>Discord</a></li></ul></div>
+</div>
+<div class="foot-end"><p>Nova, gang wars on FiveM</p><p>Nova is a fan server. It is not affiliated with or endorsed by Rockstar Games, Take-Two Interactive or FiveM. Grand Theft Auto is their trademark.</p></div>
+</footer>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/gl.js"></script>
+<script src="assets/neon.js"></script>
+<script src="assets/city3d.js"></script>
+<script src="assets/spin.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>
