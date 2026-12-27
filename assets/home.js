@@ -13,12 +13,12 @@
     else if (live.state === 'off') who.innerHTML = '<b>The server is not answering</b>Live numbers return as soon as it does';
     else if (a) who.innerHTML = a.points > (b?.points || 0) ? `<b>${esc(cap(GANGS[a.id].the))} lead the week</b>${num(a.points)} points, ${num(a.points - (b?.points || 0))} ahead of ${esc(b ? GANGS[b.id].the : 'everyone')}` : '<b>Nobody leads yet</b>The week is wide open';
   };
-  const root = document.documentElement; let H3 = null; try { H3 = NovaNeon($('.scene'), { poster: 'assets/film/chase.webp', onPick: id => pick(id), onHover: id => { hover = id; tellWho(); } }); } catch (e) { console.error(e); root.classList.add('flat'); }
+  const root = document.documentElement; const upright = innerWidth < innerHeight; let H3 = null; try { H3 = NovaNeon($('.scene'), { poster: `assets/film/chase${upright ? '-tall' : ''}.webp`, upright, onPick: id => pick(id), onHover: id => { hover = id; tellWho(); } }); } catch (e) { console.error(e); root.classList.add('flat'); }
   const dress = () => H3?.side(side()); window.NovaStreet = H3;
   const fc = $('.film-copy'), shade = $('.film-shade'), hc = $('.hero-copy'), hs = $('.hero-shade'), ramp = (a, b, x) => Math.min(1, Math.max(0, (x - a) / (b - a)));
   const scroll = () => { const r = hero.getBoundingClientRect(), p = calm || !H3 ? 0 : Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))), o = 1 - ramp(.02, .12, p), f = ramp(.70, .80, p); H3?.scroll(p); hc.style.opacity = o; hs.style.opacity = 1 - ramp(.02, .30, p); hc.style.visibility = o ? '' : 'hidden'; hc.style.transform = `translateY(${-(1 - o) * 34}px)`; fc.style.opacity = f; fc.style.transform = `translateY(${(1 - f) * 40}px)`; shade.style.opacity = f; fc.style.visibility = shade.style.visibility = f ? '' : 'hidden'; };
   addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', scroll); scroll(); dress();
-  if (H3 && !calm) (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => { const v = document.createElement('video'); Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'auto', src: `assets/film/chase${small ? '-s' : ''}.mp4` }); H3.film(v); new IntersectionObserver(e => { e[0].isIntersecting ? v.play().catch(() => { }) : v.pause(); }).observe(hero); }, { timeout: 2500 });
+  if (H3 && !calm) (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => { const v = document.createElement('video'); Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'auto', src: `assets/film/chase${upright ? '-tall' : ''}.mp4` }); H3.film(v); new IntersectionObserver(e => { e[0].isIntersecting ? v.play().catch(() => { }) : v.pause(); }).observe(hero); }, { timeout: 2500 });
   addEventListener('nova:side', e => { dress(); sides(); if (e.detail.id) open($(`.gang[data-id=${e.detail.id}]`)); });
 
   /* ---------- the map ---------- */
