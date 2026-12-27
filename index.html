@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quantico:wght@400;700&amp;family=Sofia+Sans+Semi+Condensed:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/invite.css">
 <script>(d=>{d.classList.add('js');try{const g=localStorage.getItem('nova.side')||localStorage.getItem('nova.lead');if(/^(ballas|families|bloods|vagos|marabunta)$/.test(g))d.dataset.gang=g}catch{}})(document.documentElement)</script>
 </head>
 <body>
@@ -91,17 +92,16 @@
 <div class="five-end"><a class="btn dark" href="leaderboard.html">See the full leaderboard</a><p data-fiveinfo></p></div>
 </section>
 
-<section class="ref" id="invite">
-<div class="wrap head"><h2 class="rise">Bring 50 friends, drive a Chiron</h2>
-<div class="up"><p>A friend counts once they have played two hours and reached level 3. They start with $15,000 and heavy armour, and you get $20,000 or more for each one.</p>
-<form class="ref-form" novalidate><label class="sr" for="nid">Your Nova ID</label><input id="nid" name="nid" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Your Nova ID"><button class="btn ink">Copy my invite link</button></form>
-<p class="ref-out" role="status">Your Nova ID is on the main menu in game.</p></div></div>
-<div class="road">
-<ol class="steps">
-<li><b>1</b>Starter crate</li><li><b>10</b>Assault rifle and ammo</li><li><b>20</b>Gold VIP for a week</li><li><b>35</b>Sultan RS, yours to keep</li><li><b>50</b>The Chiron, yours to keep</li>
-</ol>
-<canvas class="road-car" width="1500" height="690" role="img" aria-label="A white Chiron. Drag to turn it."></canvas>
-</div>
+<section class="inv" id="invite">
+<img class="inv-wall" src="assets/prizes/wall.webp" alt="" width="1920" height="1080" loading="lazy"><div class="inv-glow"></div>
+<div class="inv-num" aria-hidden="true"><span>50</span><small>friends</small></div>
+<div class="inv-copy"><h2 class="rise">Bring your crew, fill the street</h2>
+<p>A friend counts after two hours of play and level 3. They start with $15,000 and heavy armour. You get what is parked under the sign.</p>
+<form class="ref-form" novalidate><label class="sr" for="nid">Your Nova ID</label><input id="nid" name="nid" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="Your Nova ID"><button class="btn">Copy my invite link</button></form>
+<p class="ref-out" role="status">Your Nova ID is on the main menu in game.</p></div>
+<div class="inv-stage"></div>
+<div class="inv-foot"><b data-prize>The Chiron, yours to keep</b><div class="inv-cash"><span>Paid into your bank</span><b data-paid>$4,055,000</b></div>
+<div class="inv-rail"><input type="range" min="1" max="50" value="50" aria-label="How many friends you bring"><i></i></div></div>
 </section>
 
 <section class="sec wrap" id="join">

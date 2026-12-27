@@ -36,9 +36,8 @@
   const theme = () => { const g = wears(); g ? root.dataset.gang = g : delete root.dataset.gang; const m = $('meta[name=theme-color]'); if (m) m.content = g ? GANGS[g].color : '#e8a33d'; };
   const pick = (id, from) => { store.set('side', id); theme(); dispatchEvent(new CustomEvent('nova:side', { detail: { id, from } })); toast(id ? `You ride with ${GANGS[id].the}. The whole site is in your colour.` : 'No side picked. The site follows whoever leads the week.'); };
 
-  /* ---------- invites: gta5nova.online/?ref=412 ---------- */
-  const ref = new URLSearchParams(location.search).get('ref');
-  if (ref && /^\d{1,7}$/.test(ref)) ask('/api/public/referrer?id=' + ref).then(r => { if (!r.ok) return; store.set('ref', r.novaId); store.set('refName', r.name); toast(`${r.name} invited you. Their Nova ID, ${r.novaId}, is saved for your sign-up.`, 7000); dispatchEvent(new Event('nova:ref')); }).catch(() => { });
+  /* ---------- invites: gta5nova.online/invite?ref=412. An older link to any other page goes there too. ---------- */
+  const ref = new URLSearchParams(location.search).get('ref'); if (/^\d{1,7}$/.test(ref || '') && !$('.guest')) location.replace('invite.html?ref=' + ref);
 
   /* ---------- header ---------- */
   const top = $('.top'); let lastY = scrollY;

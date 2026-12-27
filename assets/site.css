@@ -46,7 +46,7 @@ h2{font-size:var(--s4)}h3{font-size:var(--s3);line-height:1.1;letter-spacing:-.0
 /* ---------- one button, cut like the panels in game ---------- */
 .btn{--cut:13px;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:12px 28px;clip-path:var(--clip);
   background:var(--c);color:var(--on);font-weight:700;font-size:var(--s2);line-height:1.1;position:relative;isolation:isolate;transition:color .3s var(--out),transform .14s var(--out)}
-.btn::before{content:'';position:absolute;inset:-1px;z-index:-1;background:var(--text);transform:translateX(-101%) skewX(-18deg);transform-origin:0 100%;transition:transform .5s var(--expo)}
+.btn::before{content:'';position:absolute;inset:-1px;z-index:-1;background:var(--text);transform:translateX(-130%) skewX(-18deg);transform-origin:0 100%;transition:transform .5s var(--expo)}
 .btn:hover::before{transform:translateX(0) skewX(0)}
 .btn:active{transform:scale(.97)}
 .btn.dark{background:var(--ink-3);color:var(--text)}.btn.dark:hover{color:var(--on)}

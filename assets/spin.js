@@ -1,6 +1,6 @@
 /* A car on a plain canvas that you can turn by hand: ray traced pictures from every side, blended by angle. */
 window.NovaSpin = (canvas, { dir, n, start = 0 }) => {
-  const x = canvas.getContext('2d'), pics = [], step = 360 / n; let a = start, v = 0, drag = null, shown = -1, on = false, id = 0, all = false;
+  const x = canvas.getContext('2d'); let pics = []; const step = 360 / n; let a = start, v = 0, drag = null, shown = -1, on = false, id = 0, all = false;
   const get = i => pics[i] || (pics[i] = (() => { const p = new Image(); p.decoding = 'async'; p.onload = () => { p.ok = true; if (at() === i || shown < 0) paint(true); }; p.src = `${dir}/${i}.webp`; return p; })());
   const at = () => ((Math.round(a / step) % n) + n) % n;
   const paint = force => { const i = at(); if (i === shown && !force) return; const p = get(i); if (!p.ok) return; shown = i; x.clearRect(0, 0, canvas.width, canvas.height); x.drawImage(p, 0, 0, canvas.width, canvas.height); };
@@ -11,5 +11,5 @@ window.NovaSpin = (canvas, { dir, n, start = 0 }) => {
   canvas.addEventListener('pointermove', e => { if (drag == null) return; const d = (e.clientX - drag) * .42; drag = e.clientX; a += d; v = d; });
   const up = () => { drag = null; canvas.style.cursor = 'grab'; }; canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
   new IntersectionObserver(e => { on = e[e.length - 1].isIntersecting; if (on) { get(at()); (window.requestIdleCallback || setTimeout)(load); if (!id) id = requestAnimationFrame(tick); } }, { rootMargin: '300px' }).observe(canvas);
-  return { set(d) { if (drag == null && Math.abs(v) < .05) a = d; }, push(d) { v += d; }, get turned() { return drag != null; } };
+  return { set(d) { if (drag == null && Math.abs(v) < .05) a = d; }, push(d) { v += d; }, wear(d) { if (d === dir) return; dir = d; pics = []; all = false; shown = -1; get(at()); if (on) load(); }, get turned() { return drag != null; } };
 };
