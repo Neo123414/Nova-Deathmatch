@@ -202,3 +202,14 @@ dialog[open]{animation:come .55s var(--expo) both}@keyframes come{from{opacity:0
   .gate button{grid-template-columns:1fr auto}.gate button span{grid-column:1/-1;grid-row:2}.goods li b{font-size:21px}.case blockquote{font-size:24px}.sheet{grid-template-columns:1fr}.desk aside{grid-template-columns:1fr}
   .acct,.write{padding:28px 20px}.row{grid-template-columns:18px minmax(0,1fr)}.row .st{grid-column:2;justify-self:start;order:3;margin-top:5px}
 }
+
+/* the trophies under the table: a picture with the live top three written on its steps (places from trophy/*.json) */
+.trophy{position:relative;overflow:clip;background:#060403}
+.stage{position:relative;container-type:inline-size;max-width:1900px;margin:auto;aspect-ratio:2/1}.stage img{display:block;width:100%;height:100%;object-fit:cover}
+.steps li{position:absolute;display:grid;align-content:center;gap:.15em;padding:0 1.1cqw;font-size:clamp(14px,1.45cqw,26px);line-height:1.2;color:var(--metal)}
+.steps b{font:700 1em/1.2 var(--body);color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.steps span{font:700 1.65em/1 var(--disp);letter-spacing:-.02em}.steps span:empty{display:none}
+.steps li:nth-child(1){left:63.12%;top:65.68%;width:14.36%;height:29.34%;--metal:#ffc24d}.steps li:nth-child(2){left:48.48%;top:72.66%;width:14.13%;height:21.67%;--metal:#d9dde4}.steps li:nth-child(3){left:77.36%;top:77.82%;width:14.14%;height:16.51%;--metal:#e08a4f}
+.trophy-copy{position:absolute;left:var(--m);bottom:clamp(28px,5vw,96px);max-width:44%}.trophy-copy p{margin:14px 0 24px;max-width:43ch}
+@media(min-width:1901px){.stage img{mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}}
+@media(max-width:699px){.stage{aspect-ratio:2/3}.trophy-copy{position:relative;left:0;bottom:0;max-width:none;margin:-46vw var(--m) 0;padding-bottom:40px}.trophy-copy h2{font-size:min(var(--s4),9.4vw)}.stage img{mask:linear-gradient(#000 74%,#0000)}.steps li{padding:0 2.2cqw;font-size:clamp(13px,3.7cqw,24px)}.steps span{font-size:1.4em}
+.steps li:nth-child(1){left:36.19%;top:46.41%;width:27.46%;height:18.55%}.steps li:nth-child(2){left:8.74%;top:50.86%;width:27.23%;height:13.66%}.steps li:nth-child(3){left:64.12%;top:54.13%;width:26.79%;height:10.39%}}
