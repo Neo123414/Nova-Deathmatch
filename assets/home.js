@@ -13,12 +13,20 @@
     else if (live.state === 'off') who.innerHTML = '<b>The server is not answering</b>Live numbers return as soon as it does';
     else if (a) who.innerHTML = a.points > (b?.points || 0) ? `<b>${esc(cap(GANGS[a.id].the))} lead the week</b>${num(a.points)} points, ${num(a.points - (b?.points || 0))} ahead of ${esc(b ? GANGS[b.id].the : 'everyone')}` : '<b>Nobody leads yet</b>The week is wide open';
   };
-  const root = document.documentElement; const upright = innerWidth < innerHeight; let H3 = null; try { H3 = NovaNeon($('.scene'), { poster: `assets/film/chase${upright ? '-tall' : ''}.webp`, upright, onPick: id => pick(id), onHover: id => { hover = id; tellWho(); } }); } catch (e) { console.error(e); root.classList.add('flat'); }
-  const dress = () => H3?.side(side()); window.NovaStreet = H3;
-  const fc = $('.film-copy'), shade = $('.film-shade'), hc = $('.hero-copy'), hs = $('.hero-shade'), ramp = (a, b, x) => Math.min(1, Math.max(0, (x - a) / (b - a)));
-  const scroll = () => { const r = hero.getBoundingClientRect(), p = calm || !H3 ? 0 : Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))), o = 1 - ramp(.02, .12, p), f = ramp(.70, .80, p); H3?.scroll(p); hc.style.opacity = o; hs.style.opacity = 1 - ramp(.02, .30, p); hc.style.visibility = o ? '' : 'hidden'; hc.style.transform = `translateY(${-(1 - o) * 34}px)`; fc.style.opacity = f; fc.style.transform = `translateY(${(1 - f) * 40}px)`; shade.style.opacity = f; fc.style.visibility = shade.style.visibility = f ? '' : 'hidden'; };
+  const root = document.documentElement, upright = innerWidth < innerHeight, kind = upright ? 'tall' : 'wide', dir = `assets/garage/${kind}`; let H3 = null, hall = null, ride = 0;
+  // behind the door: the gang garage. It starts to move while you are still driving in, and rests a moment at the Chiron
+  const tag = $('.car-tag'), IN = .56, tell = g => { tag.textContent = g ? GANGS[g].name : ''; if (g) tag.style.setProperty('--g', `var(--${g})`); };
+  const STREET = small ? 1.9 : 2.1, rideEnd = () => Math.max(IN + .1, (hero.offsetHeight / innerHeight - 1) / STREET - .22); let near = null;
+  const move = sp => { ride = Math.min(1, Math.max(0, (sp - IN) / (rideEnd() - IN))); hall?.at(ride); const g = near || side(), b = g && ride > 0 && ride < .84 && sp > .7 && hall?.box(g); tag.classList.toggle('on', !!b); if (b) { tell(g); const [x, y] = H3.spot((b[0] + b[2]) / 2, b[1]); tag.style.transform = `translate(${Math.min(innerWidth - 70, Math.max(70, x))}px,${y - 10}px) translate(-50%,-100%)`; } };
+  const inHall = (q, tap) => { const g = q && ride < .9 ? hall?.car(...q) : null; if (tap) { if (g) pick(g); else near = null; } else near = g; return g; };
+  try { H3 = NovaNeon($('.scene'), { poster: `${dir}/0.webp`, upright, onPick: id => pick(id), onHover: id => { hover = id; tellWho(); }, onMove: move, onHall: inHall }); if (!calm) hall = NovaGarage({ frames: NOVA_GARAGE[kind], dir, size: upright ? [900, 1600] : [1920, 1080], onFrame: c => H3.film(c) }); } catch (e) { console.error(e); root.classList.add('flat'); }
+  const dress = () => { H3?.side(side()); hall?.wear(side()); }; window.NovaStreet = H3; window.NovaHall = hall;
+  const fc = $$('.film-copy'), shade = $('.film-shade'), hc = $('.hero-copy'), hs = $('.hero-shade'), ramp = (a, b, x) => Math.min(1, Math.max(0, (x - a) / (b - a)));
+  const show = (el, f, y) => { el.style.opacity = f; el.style.transform = `translateY(${y}px)`; el.style.visibility = f ? '' : 'hidden'; el.inert = f < .5; };
+  const scroll = () => { const p = calm || !H3 ? 0 : Math.max(0, -hero.getBoundingClientRect().top / innerHeight / STREET), o = 1 - ramp(.02, .12, p), end = rideEnd(), a = ramp(.66, .76, p), b = ramp(IN + (end - IN) * .52, IN + (end - IN) * .62, p), c = ramp(IN + (end - IN) * .84, IN + (end - IN) * .95, p); H3?.scroll(p); if (p > .02) hall?.start();
+    show(hc, o, -(1 - o) * 34); hs.style.opacity = 1 - ramp(.02, .30, p); show(fc[0], a * (1 - b), (1 - a) * 40 - b * 40); show(fc[1], c, (1 - c) * 40); shade.style.opacity = Math.max(a * (1 - b), c); };
   addEventListener('scroll', scroll, { passive: true }); addEventListener('resize', scroll); scroll(); dress();
-  if (H3 && !calm) (window.requestIdleCallback || (f => setTimeout(f, 1200)))(() => { const v = document.createElement('video'); Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'auto', src: `assets/film/chase${upright ? '-tall' : ''}.mp4` }); H3.film(v); new IntersectionObserver(e => { e[0].isIntersecting ? v.play().catch(() => { }) : v.pause(); }).observe(hero); }, { timeout: 2500 });
+  if (hall && !navigator.connection?.saveData) addEventListener('load', () => setTimeout(hall.start, 1500));
   addEventListener('nova:side', e => { dress(); sides(); if (e.detail.id) open($(`.gang[data-id=${e.detail.id}]`)); });
 
   /* ---------- the map ---------- */

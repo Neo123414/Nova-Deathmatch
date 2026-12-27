@@ -1,6 +1,6 @@
 /* The opening screen: a wet street in the rain, lit by a neon star with one point for each gang.
    Every light was rendered on its own (see neon/neon.py), so the page mixes them live: a lamp burns as bright
-   as its gang's week and flares when the gang makes a kill. On scroll the garage opens and you drive into the film. */
+   as its gang's week and flares when the gang makes a kill. On scroll the door opens and you drive in: what is behind it is a picture handed over by garage.js. */
 window.NovaNeon = (cv, opt = {}) => {
   const G = G3, gl = G.start(cv, { antialias: false }); if (!gl) throw Error('no webgl2');
   const { lerp, clamp, step } = G, ORDER = ['ballas', 'families', 'vagos', 'marabunta', 'bloods'], TUBE = ['#a032e8', '#12e060', '#ffb400', '#1e7bff', '#ff1f1a'], calm = matchMedia('(prefers-reduced-motion:reduce)').matches, small = innerWidth < 800;
@@ -31,31 +31,34 @@ window.NovaNeon = (cv, opt = {}) => {
   const vao = gl.createVertexArray(), NAMES = ['street', 'lamps1', 'lamps2', 'lamps3', 'depth', 'film'], tex = {}; let left = 5;
   NAMES.forEach((k, i) => { tex[k] = G.texture(gl); if (k === 'film') return; const im = new Image(); im.decoding = 'async'; im.onload = () => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[k]); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); left--; }; im.src = `assets/neon/${k}${small && k !== 'depth' ? '-s' : ''}.webp`; });
   // the film gets smaller copies of itself, for the light it throws on the road
-  const reel = { v: null, t: -1 }, roll = s => { gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, tex.film); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, s); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); };
-  { const im = new Image(); im.onload = () => reel.t < 0 && roll(im); im.src = opt.poster; }
+  let next = null, had = false, F = [1, 1]; const roll = s => { gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, tex.film); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, s); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); };
+  { const im = new Image(); im.onload = () => had || roll(im); im.src = opt.poster; }
 
   const D0 = DOOR.map(p => p[0]), D1 = DOOR.map(p => p[1]), dw = Math.min(D0[1], D0[2]) - Math.max(D0[0], D0[3]), dh = Math.min(D1[2], D1[3]) - Math.max(D1[0], D1[1]), dc = [(D0[0] + D0[1] + D0[2] + D0[3]) / 4, (D1[0] + D1[1] + D1[2] + D1[3]) / 4], DM = new Float32Array(homo(DOOR)), hx = Math.max(...D0.map(x => Math.abs(x - dc[0]))), hy = Math.max(...D1.map(y => Math.abs(y - dc[1])));
   const lamp = new Float32Array(5), surge = new Float32Array(5), col = new Float32Array(TUBE.flatMap(c => G.rgb(c).map(v => v ** 2.2))), sign = [1, 1, 1], share = [1, 1, 1, 1, 1], start = [.75, .95, 1.2, 1.4, 1.65];
   let W = 1, H = 1, time = 0, on = 0, mx = 0, my = 0, sx = 0, sy = 0, hov = -1, mine = -1, dark = 0, beam = 0, p = 0, sp = 0, fit = [1, 1], at = [.5, .5], bolt = 14, told = false;
   const where = e => { const r = cv.getBoundingClientRect(); return [((e.clientX - r.left) / W - .5) * fit[0] + at[0], ((e.clientY - r.top) / H - .5) * fit[1] + at[1]]; }, hit = q => p > .05 ? -1 : STAR.findIndex(k => G.inside(k, ...q)), car = q => p < .05 && q[0] > CAR[0] && q[0] < CAR[2] && q[1] > CAR[1] && q[1] < CAR[3];
+  const inside = q => sp > .68 ? [(q[0] - dc[0]) / F[0] + .5, (q[1] - dc[1]) / F[1] + .5] : null;
   const over = i => { if (i !== hov) { hov = i; opt.onHover?.(i < 0 ? null : ORDER[i]); } };
-  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; const q = e.target === cv ? where(e) : null, i = q ? hit(q) : -1; cv.style.cursor = i >= 0 || (q && car(q)) ? 'pointer' : ''; over(i); }, { passive: true });
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; const q = e.target === cv ? where(e) : null, i = q ? hit(q) : -1, g = q && inside(q); cv.style.cursor = i >= 0 || (q && car(q)) || opt.onHall?.(g, false) ? 'pointer' : ''; over(i); }, { passive: true });
   document.addEventListener('pointerleave', () => over(-1));
-  cv.addEventListener('click', e => { const q = where(e), i = hit(q); if (i >= 0) { surge[i] = 1; opt.onPick?.(ORDER[i]); } else if (car(q)) { dark = +!dark; opt.onLights?.(!dark); } });
+  cv.addEventListener('click', e => { const q = where(e), i = hit(q), g = inside(q); if (g) opt.onHall?.(g, true); else if (i >= 0) { surge[i] = 1; opt.onPick?.(ORDER[i]); } else if (car(q)) { dark = +!dark; opt.onLights?.(!dark); } });
 
   const api = {
     scroll: v => { p = v; if (v > .05 && hov >= 0) over(-1); },
     scores: b => { const top = Math.max(...b.map(x => x.points)); ORDER.forEach((g, i) => { share[i] = top > 0 ? .42 + .83 * (b.find(x => x.id === g)?.points || 0) / top : 1; }); },
     side: id => { mine = ORDER.indexOf(id); },
     flare: id => { const i = ORDER.indexOf(id); if (i >= 0) surge[i] = 1; },
-    film: v => { reel.v = v; },
+    film: s => { next = s; },
+    // from the picture behind the door to the screen
+    spot: (u, v) => [((u - .5) * F[0] + dc[0] - at[0]) / fit[0] * W + W / 2, ((v - .5) * F[1] + dc[1] - at[1]) / fit[1] * H + H / 2],
     storm: () => { bolt = 0; },
     state: () => ({ on, sp, left, lamp: [...lamp] }),
   };
   const draw = dt => {
     const [pw, ph] = G.fit(cv, gl, small ? 2 : 1.5); W = cv.clientWidth; H = cv.clientHeight; if (left) { gl.clearColor(.02, .022, .028, 1); gl.clear(gl.COLOR_BUFFER_BIT); return; }
     on += calm ? 99 : dt; time += calm ? 0 : dt; const k = 1 - Math.exp(-dt * 3); sx += (mx - sx) * k; sy += (my - sy) * k; sp += (p - sp) * (1 - Math.exp(-dt * 9)); if (Math.abs(p - sp) < 1e-4) sp = p;
-    const v = reel.v; if (v && v.readyState > 1 && sp > .01 && v.currentTime !== reel.t) { roll(v); reel.t = v.currentTime; }
+    opt.onMove?.(sp); if (next && sp > .01) { roll(next); next = null; had = true; }
     // the camera: the whole street, then in through the garage
     const A = W / H, B = 16 / 9, tall = A < 1, open = G.io(clamp((sp - (tall ? .16 : .03)) / .40)), go = step(tall ? .42 : .24, .70, sp), pan = tall ? G.io(clamp((sp - .02) / .34)) : 0, z = .945;
     let f0 = A > B ? [z, z * B / A] : [z * A / B, z], a0 = [.5, A > B ? Math.min(.5, f0[1] / 2 + .012) : .5]; if (A < 1.45) a0[0] = clamp(.64, f0[0] / 2 + .02, 1 - f0[0] / 2 - .02); if (tall) { const w = Math.max(.325, .30 * A / .46); f0 = [w, w * B / A]; a0 = [lerp(.655, dc[0], pan), f0[1] / 2 - .015]; const s = lerp(1, Math.min(1, .97 / f0[1]), pan); f0 = [f0[0] * s, f0[1] * s]; a0[1] = lerp(a0[1], .5, pan); }
@@ -63,6 +66,7 @@ window.NovaNeon = (cv, opt = {}) => {
     R = opt.upright ? 81 / 256 : 1, fs = 2.01 * Math.max(Math.min(hx, Math.abs(at[0] - dc[0]) + fit[0] / 2) / R, Math.min(hy, Math.abs(at[1] - dc[1]) + fit[1] / 2)), dim = lerp(1, .55, open), wake = clamp(on * .9);
     // the lamps: struck one after another, then each as bright as its gang's week
     for (let i = 0; i < 5; i++) { const s = on - start[i], buzz = s < 0 ? 0 : s < .55 ? (Math.sin(s * 61 + i * 9) > .1 ? .9 : .08) * (s / .55) : 1, flick = !calm && Math.sin(time * 1.7 + i * 23) > .996 ? .55 : 1; surge[i] *= Math.exp(-dt * 1.6); const want = buzz * flick * (hov >= 0 ? i === hov ? 1.6 : .16 : mine >= 0 ? i === mine ? 1.45 : share[i] * .34 : share[i]) * dim + surge[i] * 1.5; lamp[i] += (want - lamp[i]) * (1 - Math.exp(-dt * (s < .7 ? 40 : surge[i] > .5 ? 24 : 9))); }
+    F = [fs * R, fs];
     beam += ((on > 2.7 ? 1 : 0) * (1 - dark) - beam) * (1 - Math.exp(-dt * 12)); for (let i = 0; i < 3; i++) { const c = mine < 0 ? 1 : lerp(col[mine * 3 + i], 1, .10); sign[i] += (c - sign[i]) * (1 - Math.exp(-dt * 4)); }
     const w0 = on - .25, word = w0 < 0 ? 0 : w0 < .5 ? (Math.sin(w0 * 47) > 0 ? .85 : .12) : 1; if (!calm && on > 4 && (bolt -= dt) < -1.6) bolt = 26 + Math.random() * 22; const fl = bolt < 0 ? Math.sin(Math.PI * clamp(-bolt / 1.6)) ** 2 * .9 : 0; // a soft, far away flash; never a strobe
     gl.useProgram(P.p); gl.bindVertexArray(vao); NAMES.forEach((n, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex[n]); gl.uniform1i(P.u[n], i); }); const u = P.u, still = calm ? 0 : 1 - go;

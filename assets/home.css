@@ -1,5 +1,5 @@
-/* ---------- hero: the neon street, then the film behind the garage door ---------- */
-.hero{height:330svh;position:relative}
+/* ---------- hero: the neon street, then the gang garage behind the door ---------- */
+.hero{height:600svh;position:relative}
 .stage{position:sticky;top:0;height:100svh;min-height:540px;overflow:clip;background:#050608}
 .scene{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none}
 .hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 62% 78% at 0 100%,rgb(5 6 9/.88),rgb(5 6 9/.5) 48%,transparent),radial-gradient(ellipse 40% 34% at 100% 100%,rgb(5 6 9/.86),rgb(5 6 9/.55) 45%,transparent)} /* taste-skill-ignore: a scrim under text on a picture */
@@ -11,11 +11,13 @@
 .acts{display:flex;align-items:center;gap:26px}
 .who{text-align:right;font-weight:600;line-height:1.25;max-width:min(400px,36vw)}
 .who b{display:block;font:700 var(--s3)/1.1 var(--disp);letter-spacing:-.02em;margin-bottom:5px;color:var(--g,var(--text));transition:color .3s}
-.film-copy{position:absolute;inset:auto var(--m) clamp(28px,6svh,64px);z-index:5;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;opacity:0;pointer-events:none}
-.film-copy p{max-width:34ch;font-weight:500}
+.film-copy{position:absolute;inset:auto var(--m) clamp(28px,6svh,64px);z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:14px;opacity:0;pointer-events:none}
+.film-copy p{max-width:34ch;font-weight:500}.film-copy .link{pointer-events:auto;white-space:nowrap}
+.film-copy h2{text-shadow:0 0 26px rgb(5 6 8/.9)}.film-copy.end{inset:auto var(--m) auto auto;top:36%;width:min(31vw,600px);gap:16px}.film-copy.end h2{font-size:clamp(28px,3.1vw,60px)}
+.car-tag{position:absolute;left:0;top:0;z-index:5;margin:0;padding:5px 14px 6px;background:var(--g);color:#08090b;font:700 var(--s2)/1.1 var(--disp);clip-path:var(--clip);opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}.car-tag.on{opacity:1}
 .film-shade{position:absolute;inset:55% 0 0;z-index:4;background:linear-gradient(transparent,rgba(8,9,11,.82));opacity:0;pointer-events:none} /* taste-skill-ignore: a scrim under text on film */
 .flat .hero{height:100svh}
-.flat .film-copy,.flat .film-shade{display:none}
+.flat .film-copy,.flat .film-shade,.flat .car-tag{display:none}
 .flat .stage{background:#050608 url(neon/still.webp) 66% 50%/cover}
 
 /* ---------- the city ---------- */
@@ -136,11 +138,11 @@ li.on>.more-txt{grid-template-rows:1fr}
   .join li,.join li:nth-child(n){grid-template-columns:1fr;margin-inline:0}.join .act{justify-content:flex-start}
 }
 @media (max-width:700px){
-  .hero{height:320svh}
+  .hero{height:500svh}
   .hero-shade{background:linear-gradient(0deg,rgb(5 6 9/.94),rgb(5 6 9/.7) 34%,transparent 58%)} /* taste-skill-ignore: a scrim under text on a picture */
   .hero-copy{flex-direction:column;align-items:stretch;gap:0}.hero-copy>div{max-width:none}.hero-copy h1{font-size:clamp(33px,9.6vw,44px)}
   .hero-copy div>p{margin:10px 0 18px;font-size:18px}.who{display:none}.acts{justify-content:space-between}.acts .btn{flex:1;max-width:230px}
-  .film-copy{flex-direction:column;align-items:flex-start;gap:12px}
+  .film-copy,.film-copy.end{inset:auto var(--m) clamp(28px,6svh,64px);width:auto;flex-direction:column;align-items:flex-start;gap:12px}.film-copy.end h2{font-size:var(--s4)}
   .five li{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 18px}.five .v:nth-child(n+3){display:none}
   .pin span{font-size:var(--s1);padding:4px 8px 5px}.pin .star{width:22px;height:22px}.kill{font-size:var(--s1);gap:8px;padding-inline:10px}.kill:nth-child(n+3){display:none}
   .feed{bottom:74px;left:12px;max-width:calc(100% - 24px)}.mapkeys{right:12px;bottom:14px}.warcard{right:0;top:0;width:100%;height:104px;--cut:18px;padding:16px 20px}.map:has(.warcard.on) .town,.map:has(.warcard.on) .pins{inset:104px 0 0;height:calc(100% - 104px)}
@@ -148,4 +150,7 @@ li.on>.more-txt{grid-template-rows:1fr}
   .play{height:36svh}.play p{max-width:calc(100% - var(--m)*2 - 72px);font-size:var(--s2)}
 }
 @media (max-width:1000px){.talk{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.hero{height:auto}.stage{position:relative}.film-copy,.film-shade{display:none}}
+@media (prefers-reduced-motion:reduce){.hero{height:auto}.stage{position:relative}.film-copy,.film-shade,.car-tag{display:none}}
+@media (max-aspect-ratio:1/1){.film-copy.end{inset:auto var(--m) clamp(28px,6svh,64px);width:auto;gap:12px}.film-copy.end h2{font-size:var(--s4)}}
+@media (max-height:539px){.stage{min-height:0}.film-copy{bottom:22px;gap:6px}.film-copy.end{top:30%;bottom:auto}.film-copy.end h2{font-size:26px}.film-copy h2{font-size:30px}}
+@media (max-height:539px) and (min-width:701px){.who{display:none}.hero-copy h1{font-size:34px}.hero-copy div>p{margin:8px 0 12px;font-size:16px}}

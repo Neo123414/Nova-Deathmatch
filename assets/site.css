@@ -111,7 +111,7 @@ h2{font-size:var(--s4)}h3{font-size:var(--s3);line-height:1.1;letter-spacing:-.0
 .foot-end p:last-child{max-width:62ch}
 
 /* ---------- a word from the site ---------- */
-.toast{position:fixed;left:50%;bottom:26px;z-index:80;transform:translate(-50%,160%);background:var(--text);color:var(--on);padding:15px 26px;font-weight:600;--cut:11px;clip-path:var(--clip);transition:transform .6s var(--expo);max-width:calc(100vw - 36px);display:flex;gap:12px;align-items:center}
+.toast{position:fixed;left:50%;bottom:26px;z-index:80;transform:translate(-50%,160%);background:var(--text);color:var(--on);padding:15px 26px;font-weight:600;--cut:11px;clip-path:var(--clip);transition:transform .6s var(--expo);width:max-content;max-width:calc(100vw - 36px);display:flex;gap:12px;align-items:center}
 .toast.on{transform:translate(-50%,0)}.toast .star{color:var(--c);flex:none;width:20px;height:20px}
 
 @media (max-width:1180px){
