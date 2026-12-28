@@ -43,3 +43,4 @@
   .guest{align-items:end}.guest>div{width:auto;padding:min(88vw,400px) var(--m) 50px}.guest>img{height:min(120vw,560px);object-position:70% 0}.guest::before{background:linear-gradient(180deg,transparent min(40vw,200px),#07080a min(112vw,520px))}
   .kit li{height:138px;padding:10px;font-size:var(--s1)}.kit img{height:78px}.guest .btn{width:100%}
 }
+.guest [data-soon]{margin-bottom:24px}

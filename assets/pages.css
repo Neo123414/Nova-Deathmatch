@@ -213,3 +213,12 @@ dialog[open]{animation:come .55s var(--expo) both}@keyframes come{from{opacity:0
 @media(min-width:1901px){.stage img{mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}}
 @media(max-width:699px){.stage{aspect-ratio:2/3}.trophy-copy{position:relative;left:0;bottom:0;max-width:none;margin:-46vw var(--m) 0;padding-bottom:40px}.trophy-copy h2{font-size:min(var(--s4),9.4vw)}.stage img{mask:linear-gradient(#000 74%,#0000)}.steps li{padding:0 2.2cqw;font-size:clamp(13px,3.7cqw,24px)}.steps span{font-size:1.4em}
 .steps li:nth-child(1){left:36.19%;top:46.41%;width:27.46%;height:18.55%}.steps li:nth-child(2){left:8.74%;top:50.86%;width:27.23%;height:13.66%}.steps li:nth-child(3){left:64.12%;top:54.13%;width:26.79%;height:10.39%}}
+
+/* privacy and terms: to be read, so nothing moves and nothing glows */
+.paper{padding-top:clamp(130px,15vw,210px);margin-bottom:clamp(40px,5vw,72px)}
+.paper h1{font-size:var(--s4);line-height:1.02;letter-spacing:-.03em}
+.paper p{margin-top:18px;max-width:60ch}
+.law.calm h2{font-size:var(--s3);margin-bottom:18px}
+.law.calm section{padding-bottom:clamp(40px,4.4vw,68px)}
+.law.calm p{max-width:68ch;margin-bottom:12px}
+.law.calm li b{font-weight:700}

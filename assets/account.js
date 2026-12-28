@@ -24,8 +24,11 @@
     again: '<label class="field"><span>And once more</span><input class="ctl" name="again" type="password" autocomplete="new-password" required maxlength="128"></label>',
     code: l => `<label class="field"><span>${l}</span><input class="ctl code" name="code" inputmode="numeric" autocomplete="one-time-code" required maxlength="6" pattern="[0-9 ]*"></label>`,
   };
+  const open = () => N.CFG.signup !== false; // sign-up on the website, switched in config.js
   const M = {
-    signin: { h: 'Sign in', say: 'Use the same email and password as in the game.', f: () => F.email + F.pass('Password', 'current-password'), b: 'Sign in', more: b => [b.signup && ['signup', 'Make an account'], b.reset && ['reset', 'Forgot your password?']],
+    soon: { h: 'Coming soon', say: 'You cannot make an account on the website yet. The Discord hears first when it opens.', f: () => '', b: 'Join the Discord', more: () => [['signin', 'I have an account']],
+      go: () => { window.open(N.CFG.discord, '_blank', 'noopener'); return {}; } },
+    signin: { h: 'Sign in', say: 'Use the same email and password as in the game.', f: () => F.email + F.pass('Password', 'current-password'), b: 'Sign in', more: b => [open() && b.signup && ['signup', 'Make an account'], b.reset && ['reset', 'Forgot your password?']],
       go: async v => { const r = await api('login', { email: v.email, password: v.password }); if (r.ok) return welcome(r); if (r.totp) { held = { email: v.email, password: v.password }; return show('totp'); } return r; } },
     totp: { h: 'One more code', say: 'Open your authenticator app and type the six digits. A recovery code works too.', f: () => '<label class="field"><span>Code</span><input class="ctl code" name="totp" autocomplete="one-time-code" required maxlength="12" autocapitalize="characters"></label>', b: 'Sign in', more: () => [['signin', 'Start again']],
       go: async v => { const r = await api('login', { ...held, totp: v.totp.trim() }); if (r.ok) { held = {}; return welcome(r); } return r; } },
@@ -46,8 +49,9 @@
   const welcome = (r, say) => { keep(r.token); box.close(); N.toast(say || 'You are signed in.'); N.sign?.flare(); tell(); const f = after; after = null; f?.(); };
 
   const show = async (m, email) => {
+    if (!open() && (m === 'signup' || m === 'verify')) m = 'soon';
     mode = m; const b = await getBoot(), d = M[m], more = d.more(b).filter(Boolean), say = typeof d.say === 'function' ? d.say() : d.say;
-    box.innerHTML = `<button class="shut" aria-label="Close"><i></i><i></i></button><div class="swap"><h2 id="acct-h">${d.h}</h2><p class="say">${say}</p><form novalidate>${d.f()}<p class="oops" role="alert"></p><button class="btn">${d.b}</button></form>${more.length ? `<div class="more-ways">${more.map(([k, t]) => `<button class="link" data-m="${k}">${t}</button>`).join('')}</div>` : ''}${m === 'signin' && b.signupClosed && !b.signup ? `<p class="hint">${esc(b.signupClosed)}</p>` : ''}</div>`;
+    box.innerHTML = `<button class="shut" aria-label="Close"><i></i><i></i></button><div class="swap"><h2 id="acct-h">${d.h}</h2><p class="say">${say}</p><form novalidate>${d.f()}<p class="oops" role="alert"></p><button class="btn">${d.b}</button></form>${more.length ? `<div class="more-ways">${more.map(([k, t]) => `<button class="link" data-m="${k}">${t}</button>`).join('')}</div>` : ''}${m === 'signin' && !(open() && b.signup) ? `<p class="hint">${esc(open() && b.signupClosed || 'New accounts on the website are coming soon.')}</p>` : ''}<p class="hint">The <a class="link" href="terms.html">terms</a> and the <a class="link" href="privacy.html">privacy policy</a> apply to your account.</p></div>`;
     if (email) box.querySelector('[name=email]').value = email; box.querySelector('input')?.focus();
   };
   const make = () => {

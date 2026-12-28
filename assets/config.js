@@ -16,6 +16,10 @@ window.NOVA = {
 
   discord: 'https://discord.gg/jAE253ycge',
 
+  // Making an account on this website. false = the site says it is coming soon.
+  // The server has its own switch, Config.AllowSignup in nova-api/config.lua. Change both.
+  signup: false,
+
   // Social links in the footer. Leave a url empty to hide it.
   socials: [
     { label: 'Discord', url: 'https://discord.gg/jAE253ycge' },
