@@ -36,8 +36,11 @@
   const theme = () => { const g = wears(); g ? root.dataset.gang = g : delete root.dataset.gang; const m = $('meta[name=theme-color]'); if (m) m.content = g ? GANGS[g].color : '#e8a33d'; };
   const pick = (id, from) => { store.set('side', id); theme(); dispatchEvent(new CustomEvent('nova:side', { detail: { id, from } })); toast(id ? `You ride with ${GANGS[id].the}. The whole site is in your colour.` : 'No side picked. The site follows whoever leads the week.'); };
 
+  /* ---------- an old address like /rules.html still opens; the bar then shows the short one ---------- */
+  if (/^https?:$/.test(location.protocol) && /\.html$/.test(location.pathname)) history.replaceState(history.state, '', location.pathname.replace(/(index)?\.html$/, '') + location.search + location.hash);
+
   /* ---------- invites: gta5nova.online/invite?ref=412. An older link to any other page goes there too. ---------- */
-  const ref = new URLSearchParams(location.search).get('ref'); if (/^\d{1,7}$/.test(ref || '') && !$('.guest')) location.replace('invite.html?ref=' + ref);
+  const ref = new URLSearchParams(location.search).get('ref'); if (/^\d{1,7}$/.test(ref || '') && !$('.guest')) location.replace('/invite?ref=' + ref);
 
   /* ---------- header ---------- */
   const top = $('.top'); let lastY = scrollY;
